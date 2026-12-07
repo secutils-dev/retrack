@@ -116,7 +116,7 @@ jobs:
           cache-all-crates: true
 
       - name: Set Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version-file: '.nvmrc'
 
@@ -147,7 +147,7 @@ jobs:
         name: Checkout
 
       - name: Set Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
