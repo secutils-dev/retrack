@@ -15,7 +15,7 @@ This document provides an overview of the Retrack architecture.
 
 Retrack is an open-source service that tracks changes in web pages, APIs, and files. It provides:
 
-- **Page Tracking**: Monitor web page content via headless browsers (Chromium or Camoufox/Firefox) with custom JavaScript extractor scripts
+- **Page Tracking**: Monitor web page content via headless browsers (Chromium or Camoucat/Firefox) with custom JavaScript extractor scripts
 - **API Tracking**: Monitor HTTP/REST API responses with optional configurator and extractor scripts
 - **File Tracking**: Parse and monitor CSV and XLS/XLSX files for changes
 - **Change Detection**: Compare revisions using unified diffs and trigger actions (server log, email, webhook) on detected changes
@@ -98,7 +98,7 @@ retrack/
 ├── Cargo.toml                        # Rust workspace manifest
 ├── Dockerfile                        # Retrack API image (distroless)
 ├── Dockerfile.web-scraper            # Web Scraper image (Chromium + Xvfb)
-├── Dockerfile.web-scraper-camoufox   # Web Scraper image (Camoufox/Firefox)
+├── Dockerfile.web-scraper-camoucat   # Web Scraper image (Camoucat/Firefox)
 └── Makefile                          # Common development commands
 ```
 

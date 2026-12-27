@@ -7,7 +7,9 @@ use utoipa::ToSchema;
 #[serde(tag = "type")]
 pub enum ExtractorEngine {
     Chromium,
-    Camoufox,
+    /// The engine was named `camoufox` before. Existing clients and exports still use that value.
+    #[serde(alias = "camoufox")]
+    Camoucat,
 }
 
 #[cfg(test)]
@@ -17,9 +19,9 @@ mod tests {
 
     #[test]
     fn serialization() -> anyhow::Result<()> {
-        assert_json_snapshot!(ExtractorEngine::Camoufox, @r###"
+        assert_json_snapshot!(ExtractorEngine::Camoucat, @r###"
         {
-          "type": "camoufox"
+          "type": "camoucat"
         }
         "###);
         assert_json_snapshot!(ExtractorEngine::Chromium, @r###"
@@ -34,8 +36,13 @@ mod tests {
     #[test]
     fn deserialization() -> anyhow::Result<()> {
         assert_eq!(
+            serde_json::from_str::<ExtractorEngine>("{ \"type\": \"camoucat\" }")?,
+            ExtractorEngine::Camoucat
+        );
+
+        assert_eq!(
             serde_json::from_str::<ExtractorEngine>("{ \"type\": \"camoufox\" }")?,
-            ExtractorEngine::Camoufox
+            ExtractorEngine::Camoucat
         );
 
         assert_eq!(

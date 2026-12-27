@@ -11,7 +11,7 @@ Read each applicable guide before changes to its surface.
 |---------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
 | Rust/NPM dependencies, Node versions, or Docker base-image upgrades             | [dev/agent-guides/dependency-upgrades.md](dev/agent-guides/dependency-upgrades.md) |
 | GitHub Actions workflow additions, removals, or changes to action references   | [Dependency upgrades: GitHub Actions](dev/agent-guides/dependency-upgrades.md#github-actions) |
-| Camoufox versions, its image/launcher, or Firefox installation/runtime failures | [dev/agent-guides/camoufox.md](dev/agent-guides/camoufox.md)                       |
+| Camoucat versions, its image/launcher, or Firefox installation/runtime failures | [dev/agent-guides/camoucat.md](dev/agent-guides/camoucat.md)                       |
 | JS runtime benchmarks, scenario changes, or performance analysis/history        | [dev/agent-guides/performance.md](dev/agent-guides/performance.md)                 |
 
 For product-wide upgrades inside Secutils, read the parent `AGENTS.md` and its dependency guide for stage/pointer coordination.

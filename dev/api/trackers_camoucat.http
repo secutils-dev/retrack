@@ -9,8 +9,8 @@ Accept: application/json
   const extractor = `
     export async function execute(page) {
       await page.goto('https://github.com');
-      await page.evaluate('window.camoufox=true;');
-      return await page.evaluate('window.camoufox');
+      await page.evaluate('window.camoucat=true;');
+      return await page.evaluate('window.camoucat');
     };
   `;
   request.variables.set("extractor", extractor.replaceAll('\n', '').trim())
@@ -20,10 +20,10 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "name": "[Camoufox] Main World",
-  "target": { "type": "page", "extractor": "{{extractor}}", "engine": { "type":  "camoufox" } },
+  "name": "[Camoucat] Main World",
+  "target": { "type": "page", "extractor": "{{extractor}}", "engine": { "type":  "camoucat" } },
   "config": { "revisions": 10 },
-  "tags": ["app:camoufox"]
+  "tags": ["app:camoucat"]
 }
 
 ### Update tracker (main world)
@@ -31,8 +31,8 @@ Accept: application/json
   const extractor = `
     export async function execute(page) {
       await page.goto('https://github.com');
-      await page.evaluate('window.camoufox=true;');
-      return await page.evaluate('window.camoufox');
+      await page.evaluate('window.camoucat=true;');
+      return await page.evaluate('window.camoucat');
     };
   `;
   request.variables.set("extractor", extractor.replaceAll('\n', '').trim())
@@ -41,7 +41,7 @@ PUT {{host}}/api/trackers/{{tracker}}
 Content-Type: application/json
 Accept: application/json
 
-{ "target": { "type": "page", "extractor": "{{extractor}}", "engine": { "type":  "camoufox" } } }
+{ "target": { "type": "page", "extractor": "{{extractor}}", "engine": { "type":  "camoucat" } } }
 
 ### Create tracker revision
 POST {{host}}/api/trackers/{{tracker}}/revisions

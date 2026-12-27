@@ -1177,7 +1177,7 @@ impl<'a, DR: DnsResolver> TrackersApiExt<'a, DR> {
             extractor_backend: Some(match target.engine {
                 // Use `chromium` backend if engine isn't specified.
                 Some(ExtractorEngine::Chromium) | None => WebScraperBackend::Chromium,
-                Some(ExtractorEngine::Camoufox) => WebScraperBackend::Firefox,
+                Some(ExtractorEngine::Camoucat) => WebScraperBackend::Firefox,
             }),
             tags: &tracker.tags,
             user_agent: target.user_agent.as_deref(),
@@ -1739,7 +1739,7 @@ impl<'a, DR: DnsResolver> TrackersApiExt<'a, DR> {
             extractor_params: target.params.as_ref(),
             extractor_backend: Some(match target.engine {
                 Some(ExtractorEngine::Chromium) | None => WebScraperBackend::Chromium,
-                Some(ExtractorEngine::Camoufox) => WebScraperBackend::Firefox,
+                Some(ExtractorEngine::Camoucat) => WebScraperBackend::Firefox,
             }),
             tags: &tracker.tags,
             user_agent: target.user_agent.as_deref(),
@@ -5057,13 +5057,13 @@ mod tests {
         content_mock.assert();
         content_mock.delete();
 
-        // Camoufox engine.
+        // Camoucat engine.
         let tracker = trackers
             .create_tracker(
                 TrackerCreateParamsBuilder::new("name_three")
                     .with_target(TrackerTarget::Page(PageTarget {
                         extractor: "some-script".to_string(),
-                        engine: Some(ExtractorEngine::Camoufox),
+                        engine: Some(ExtractorEngine::Camoucat),
                         ..Default::default()
                     }))
                     .build(),

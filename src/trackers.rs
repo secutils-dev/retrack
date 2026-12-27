@@ -115,7 +115,7 @@ pub mod tests {
                 extractor_backend: Some(match target.engine {
                     // Use `chromium` backend by default.
                     Some(ExtractorEngine::Chromium) | None => WebScraperBackend::Chromium,
-                    Some(ExtractorEngine::Camoufox) => WebScraperBackend::Firefox,
+                    Some(ExtractorEngine::Camoucat) => WebScraperBackend::Firefox,
                 }),
                 tags: &tracker.tags,
                 user_agent: target.user_agent.as_deref(),

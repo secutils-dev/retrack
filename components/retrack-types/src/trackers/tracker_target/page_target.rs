@@ -44,14 +44,14 @@ mod tests {
 
         let target = PageTarget {
             extractor: "export async function execute(p) { await p.goto('https://retrack.dev/'); return await p.content(); }".to_string(),
-            engine: Some(ExtractorEngine::Camoufox),
+            engine: Some(ExtractorEngine::Camoucat),
             params: Some(json!({ "param": "value" })),
             user_agent: Some("Retrack/1.0.0".to_string()),
             accept_invalid_certificates: true,
         };
         let target_json = json!({
             "extractor": "export async function execute(p) { await p.goto('https://retrack.dev/'); return await p.content(); }",
-            "engine": { "type": "camoufox" },
+            "engine": { "type": "camoucat" },
             "params": { "param": "value" },
             "userAgent": "Retrack/1.0.0",
             "acceptInvalidCertificates": true

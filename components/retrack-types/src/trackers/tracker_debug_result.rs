@@ -63,7 +63,7 @@ pub struct ApiTrackerDebugResult {
 pub struct PageTrackerDebugResult {
     /// The `params` value from the target config (may contain secrets).
     pub params: Option<JsonValue>,
-    /// The extractor engine used ("chromium" or "camoufox").
+    /// The extractor engine used ("chromium" or "camoucat").
     pub engine: Option<ExtractorEngine>,
     /// The resolved extractor script source (after fetching if a URL was provided).
     pub extractor_source: String,

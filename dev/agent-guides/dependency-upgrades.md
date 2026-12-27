@@ -55,7 +55,7 @@ npm run build --ws --if-present
 Update root and `components/retrack-web-scraper/package.json` dependencies.
 Run the same workspace gate as stage 2 from the Retrack root.
 
-Pin scraper `playwright-core` exactly, on the minor of Camoufox's PyPI `playwright` ([Camoufox](camoufox.md)).
+Pin scraper `playwright-core` exactly, on the minor of Camoucat's PyPI `playwright` ([Camoucat](camoucat.md)).
 The `camoucat` wrapper's `playwright` cap therefore also caps the scraper.
 Record the selected version for the parent upgrade stages. Match patches where compatible.
 After `@commitlint/*` upgrades, run `npx commitlint --from HEAD~1` to exercise the existing configuration.
@@ -67,20 +67,20 @@ Read `components/retrack-web-scraper/src/utilities/browser.ts` for the current c
 ### 4. Docker
 
 Update the three Dockerfiles, language/tool versions, and UPX as applicable.
-For Camoufox changes, read [Camoufox](camoufox.md) before edits or builds.
+For Camoucat changes, read [Camoucat](camoucat.md) before edits or builds.
 Re-pin digests even for unchanged rolling tags:
 
 ```bash
 ./dev/scripts/docker-pin-digests.sh
 make docker-api
 make docker-scraper
-make docker-scraper-camoufox
+make docker-scraper-camoucat
 ```
 
 Smoke-check each built image's entrypoint and requested runtime version.
 The scraper entrypoint is `components/retrack-web-scraper/src/index.js`.
-Camoufox's entrypoint is `/app/camoufox_launcher.py` and also requires a usable browser cache.
-Complete the Camoufox integration gate when that image changes.
+Camoucat's entrypoint is `/app/camoucat_launcher.py` and also requires a usable browser cache.
+Complete the Camoucat integration gate when that image changes.
 
 ## GitHub Actions
 

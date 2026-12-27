@@ -78,7 +78,7 @@ struct RawPageTarget<'s> {
 #[derive(Serialize, Deserialize, Clone, Debug, Eq, PartialEq)]
 enum RawExtractorEngine {
     Chromium,
-    Camoufox,
+    Camoucat,
 }
 
 #[derive(Serialize, Deserialize, Debug, Eq, PartialEq, Clone)]
@@ -251,7 +251,7 @@ fn parse_raw_page_target(raw: RawPageTarget) -> anyhow::Result<TrackerTarget> {
             .transpose()?,
         engine: raw.extractor_engine.map(|engine| match engine {
             RawExtractorEngine::Chromium => ExtractorEngine::Chromium,
-            RawExtractorEngine::Camoufox => ExtractorEngine::Camoufox,
+            RawExtractorEngine::Camoucat => ExtractorEngine::Camoucat,
         }),
         user_agent: raw.user_agent.map(Cow::into_owned),
         accept_invalid_certificates: raw.accept_invalid_certificates.unwrap_or_default(),
@@ -356,7 +356,7 @@ impl TryFrom<&Tracker> for RawTracker {
                             .transpose()?,
                         extractor_engine: target.engine.map(|engine| match engine {
                             ExtractorEngine::Chromium => RawExtractorEngine::Chromium,
-                            ExtractorEngine::Camoufox => RawExtractorEngine::Camoufox,
+                            ExtractorEngine::Camoucat => RawExtractorEngine::Camoucat,
                         }),
                         user_agent: target
                             .user_agent
@@ -702,7 +702,7 @@ mod tests {
             target: TrackerTarget::Page(PageTarget {
                 extractor: "export async function execute(p) { await p.goto('https://retrack.dev/'); return await p.content(); }".to_string(),
                 params: Some(json!({ "param": "value" })),
-                engine: Some(ExtractorEngine::Camoufox),
+                engine: Some(ExtractorEngine::Camoucat),
                 user_agent: Some("Retrack/1.0.0".to_string()),
                 accept_invalid_certificates: true,
             }),

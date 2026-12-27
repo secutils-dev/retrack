@@ -10,7 +10,7 @@ RETRACK_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DOCKERFILES=(
   "$RETRACK_ROOT/Dockerfile"
   "$RETRACK_ROOT/Dockerfile.web-scraper"
-  "$RETRACK_ROOT/Dockerfile.web-scraper-camoufox"
+  "$RETRACK_ROOT/Dockerfile.web-scraper-camoucat"
 )
 
 # File-based cache so subshells can share resolved digests.

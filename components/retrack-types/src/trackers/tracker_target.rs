@@ -56,7 +56,7 @@ mod tests {
         let target = TrackerTarget::Page(PageTarget {
             extractor: "export async function execute(p) { await p.goto('https://retrack.dev/'); return await p.content(); }".to_string(),
             params: Some(json!({ "param": "value" })),
-            engine: Some(ExtractorEngine::Camoufox),
+            engine: Some(ExtractorEngine::Camoucat),
             user_agent: Some("Retrack/1.0.0".to_string()),
             accept_invalid_certificates: true,
         });
@@ -64,7 +64,7 @@ mod tests {
             "type": "page",
             "extractor": "export async function execute(p) { await p.goto('https://retrack.dev/'); return await p.content(); }",
             "params": { "param": "value" },
-            "engine": { "type": "camoufox" },
+            "engine": { "type": "camoucat" },
             "userAgent": "Retrack/1.0.0",
             "acceptInvalidCertificates": true
         });

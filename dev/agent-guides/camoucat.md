@@ -1,19 +1,19 @@
-# Camoufox image and runtime
+# Camoucat image and runtime
 
 Run build commands from the Retrack root.
-Read `Dockerfile.web-scraper-camoufox` and `dev/docker/camoufox_launcher.py` before changes.
+Read `Dockerfile.web-scraper-camoucat` and `dev/docker/camoucat_launcher.py` before changes.
 Read actual package and browser pins from the Dockerfile.
 
 ## Coupled versions
 
-Camoucat is the new name of Camoufox. The PyPI `camoufox` package is a shim over `camoucat`.
-Keep the image, service, and `CAMOUFOX_*` names, and the `camoufox` engine value, because deployments and API clients use them.
-Treat the official PyPI `camoucat` wrapper, PyPI `playwright`, and Firefox `CAMOUFOX_VERSION` as a compatibility set.
+Camoucat was named Camoufox before 0.5.11. The PyPI `camoufox` package is a shim over `camoucat`.
+The tracker API serializes the engine as `camoucat` and also accepts the former `camoufox` value. Keep that alias for existing clients and exports.
+Treat the official PyPI `camoucat` wrapper, PyPI `playwright`, and Firefox `CAMOUCAT_VERSION` as a compatibility set.
 Each `camoucat` release names its paired browser in `camoucat_pin/browser-pin.json`. Its launcher code and the Playwright requirement are in `camoucore`.
 Inspect the wrapper's Playwright requirement before the upgrade.
 Install both Python packages together and run `pip check` inside the image.
 Pin scraper `playwright-core` to the same minor as PyPI `playwright`.
-The Camoufox Playwright server rejects a client from another minor with HTTP 428.
+The Camoucat Playwright server rejects a client from another minor with HTTP 428.
 
 Use the official `camoucat` package and Playwright's public driver entrypoint.
 The `cloverlabs-camoufox` fork requires the removed `lib/browserServerImpl.js` internal and can crash with `MODULE_NOT_FOUND`.
@@ -26,8 +26,8 @@ Purge build dependencies in the same layer and retain runtime `libzstd1`.
 
 ## Browser resolution and cache
 
-Pin the Firefox version in `CAMOUFOX_VERSION`, rather than a full release/build label.
-For a requested release whose asset labels match across architectures, also pin `CAMOUFOX_BUILD_LABEL`.
+Pin the Firefox version in `CAMOUCAT_VERSION`, rather than a full release/build label.
+For a requested release whose asset labels match across architectures, also pin `CAMOUCAT_BUILD_LABEL`.
 Resolve its build from the platform-filtered `repo_cache.json` after `camoucat sync`.
 Release tags and asset labels can differ. Asset labels can also differ between arm64 and amd64.
 A full label that works locally can therefore fail CI's other architecture.
@@ -59,13 +59,13 @@ If runtime reports that the browser is not installed, inspect the resolved build
 
 ## Completion gate
 
-1. Build with `make docker-scraper-camoufox`.
+1. Build with `make docker-scraper-camoucat`.
 2. Inside the image, require passing `pip check`, the requested Python version, launcher, and installed browser marker.
 3. For integration in Secutils, run these commands from the parent Secutils root:
 
    ```bash
-   make e2e-up BUILD=1 ONLY=retrack_web_scraper_camoufox
-   make e2e-test ARGS="tests/page_tracker_camoufox.spec.ts"
+   make e2e-up BUILD=1 ONLY=retrack_web_scraper_camoucat
+   make e2e-test ARGS="tests/page_tracker_camoucat.spec.ts"
    ```
 
 4. Require every test in that spec to pass, including the Chromium control for the Gecko-only feature.

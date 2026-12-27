@@ -12,7 +12,7 @@ dist
 .husky
 Dockerfile
 Dockerfile.web-scraper
-Dockerfile.web-scraper-camoufox
+Dockerfile.web-scraper-camoucat
 *.md
 *.dockerignore
 LICENSE

@@ -5,7 +5,7 @@ and triggers actions (server log, email, webhook) when content changes.
 
 ## Features
 
-* **Page tracking** - render pages in a headless browser (Chromium or Camoufox/Firefox) and extract content with custom
+* **Page tracking** - render pages in a headless browser (Chromium or Camoucat/Firefox) and extract content with custom
   JavaScript scripts
 * **API tracking** - monitor HTTP/REST API responses with optional configurator and extractor scripts
 * **File tracking** - parse and monitor CSV and XLS/XLSX files for changes
@@ -168,8 +168,8 @@ make docker-api
 # Web Scraper - Chromium backend (Alpine + Xvfb, port 7272)
 make docker-scraper
 
-# Web Scraper - Camoufox/Firefox backend (port 7777)
-make docker-scraper-camoufox
+# Web Scraper - Camoucat/Firefox backend (port 7777)
+make docker-scraper-camoucat
 ```
 
 Or directly:
@@ -177,7 +177,7 @@ Or directly:
 ```shell
 docker build --tag retrack-api:latest .
 docker build --tag retrack-web-scraper:latest -f Dockerfile.web-scraper .
-docker build --tag retrack-web-scraper-camoufox:latest -f Dockerfile.web-scraper-camoufox .
+docker build --tag retrack-web-scraper-camoucat:latest -f Dockerfile.web-scraper-camoucat .
 ```
 
 ## Available Make targets
@@ -203,7 +203,7 @@ docker build --tag retrack-web-scraper-camoufox:latest -f Dockerfile.web-scraper
 | `make db-prepare-check`        | Verify the offline SQLx query cache is up to date      |
 | `make docker-api`              | Build the Retrack API Docker image                     |
 | `make docker-scraper`          | Build the Web Scraper (Chromium) Docker image          |
-| `make docker-scraper-camoufox` | Build the Web Scraper (Camoufox/Firefox) Docker image  |
+| `make docker-scraper-camoucat` | Build the Web Scraper (Camoucat/Firefox) Docker image  |
 | `make clean`                   | Remove build artifacts                                 |
 | `make help`                    | Show all available targets                             |
 

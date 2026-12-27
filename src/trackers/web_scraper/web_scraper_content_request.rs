@@ -178,7 +178,7 @@ mod tests {
         // Explicit engines.
         for (engine, expected_backend) in [
             (ExtractorEngine::Chromium, WebScraperBackend::Chromium),
-            (ExtractorEngine::Camoufox, WebScraperBackend::Firefox),
+            (ExtractorEngine::Camoucat, WebScraperBackend::Firefox),
         ] {
             let tracker = MockTrackerBuilder::create(
                 uuid!("00000000-0000-0000-0000-000000000001"),

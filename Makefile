@@ -2,7 +2,7 @@ COMPOSE_DB   := dev/docker/docker-compose.yml
 ENV_FILE     := .env
 CHROME_PATH  ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 
-.PHONY: dev-up dev-down api scraper-setup scraper scraper-debug db-reset db-migrate test test-api test-scraper fmt clippy check docker-api docker-scraper docker-scraper-camoufox docker-pin-digests clean help perf perf-analyze perf-report
+.PHONY: dev-up dev-down api scraper-setup scraper scraper-debug db-reset db-migrate test test-api test-scraper fmt clippy check docker-api docker-scraper docker-scraper-camoucat docker-pin-digests clean help perf perf-analyze perf-report
 
 ## ---------- Development ----------
 
@@ -76,8 +76,8 @@ docker-api: ## Build the Retrack API Docker image.
 docker-scraper: ## Build the Web Scraper (Chromium) Docker image.
 	docker build --tag retrack-web-scraper:latest -f Dockerfile.web-scraper .
 
-docker-scraper-camoufox: ## Build the Web Scraper (Camoufox/Firefox) Docker image.
-	docker build --tag retrack-web-scraper-camoufox:latest -f Dockerfile.web-scraper-camoufox .
+docker-scraper-camoucat: ## Build the Web Scraper (Camoucat/Firefox) Docker image.
+	docker build --tag retrack-web-scraper-camoucat:latest -f Dockerfile.web-scraper-camoucat .
 
 docker-pin-digests: ## Re-pin base images in Dockerfiles to current SHA256 digests.
 	./dev/scripts/docker-pin-digests.sh

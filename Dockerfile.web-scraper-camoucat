@@ -3,10 +3,10 @@
 FROM python:3.14.11-slim-trixie@sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0
 EXPOSE 7777
 
-ENV CAMOUFOX_PORT=7777
-ENV CAMOUFOX_WS_PATH=camoufox
-ENV CAMOUFOX_USE_MAIN_WORLD=true
-ENV CAMOUFOX_HEADLESS=true
+ENV CAMOUCAT_PORT=7777
+ENV CAMOUCAT_WS_PATH=camoucat
+ENV CAMOUCAT_USE_MAIN_WORLD=true
+ENV CAMOUCAT_HEADLESS=true
 # Server mode sends no launcher telemetry. Keep it off if a later release changes that.
 ENV DO_NOT_TRACK=1
 
@@ -24,8 +24,7 @@ RUN set -x \
 
 # Layer 2: Camoucat install + fetch
 #
-# Camoucat is the new name of Camoufox (the same project and repository). The `camoufox` package is
-# now a shim over it. The image, service, and `CAMOUFOX_*` variables keep their names for deployments.
+# Camoucat was named Camoufox before 0.5.11 (the same project and repository).
 #
 # We use the OFFICIAL `camoucat` package (daijro) rather than the `cloverlabs-camoufox`
 # fork. The fork's `launchServer.js` still does `require(${cwd}/lib/browserServerImpl.js)`,
@@ -53,8 +52,8 @@ RUN set -x \
 # whatever connection the machine has. `camoucat` resolves its cache through `platformdirs`,
 # hence `XDG_CACHE_HOME`. Copy the result into the runtime cache afterwards:
 # cache mounts are not part of the image, and runtime sets no `XDG_CACHE_HOME`.
-ARG CAMOUFOX_VERSION=159.0
-ARG CAMOUFOX_BUILD_LABEL=beta.48
+ARG CAMOUCAT_VERSION=159.0
+ARG CAMOUCAT_BUILD_LABEL=beta.48
 RUN --mount=type=cache,target=/root/.cache/pip \
     --mount=type=cache,target=/camoucat-cache,sharing=locked \
     set -eux \
@@ -68,22 +67,22 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     && rm -rf /var/lib/apt/lists/* \
     && export XDG_CACHE_HOME=/camoucat-cache \
     && python -m camoucat sync \
-    && CAMOUFOX_BUILD="$(python -c "import json; d=json.load(open('/camoucat-cache/camoucat/repo_cache.json')); print(next((x['version']+'-'+x['build'] for r in d['repos'] if r['name']=='Official' for x in r['versions'] if x['version']=='${CAMOUFOX_VERSION}' and x['build']=='${CAMOUFOX_BUILD_LABEL}'), ''))")" \
-    && test -n "${CAMOUFOX_BUILD}" \
-    && echo "Resolved Camoucat build for ${CAMOUFOX_VERSION}: ${CAMOUFOX_BUILD}" \
-    && echo y | python -m camoucat fetch "official/${CAMOUFOX_BUILD}" \
+    && CAMOUCAT_BUILD="$(python -c "import json; d=json.load(open('/camoucat-cache/camoucat/repo_cache.json')); print(next((x['version']+'-'+x['build'] for r in d['repos'] if r['name']=='Official' for x in r['versions'] if x['version']=='${CAMOUCAT_VERSION}' and x['build']=='${CAMOUCAT_BUILD_LABEL}'), ''))")" \
+    && test -n "${CAMOUCAT_BUILD}" \
+    && echo "Resolved Camoucat build for ${CAMOUCAT_VERSION}: ${CAMOUCAT_BUILD}" \
+    && echo y | python -m camoucat fetch "official/${CAMOUCAT_BUILD}" \
     && python -m camoucat sync \
-    && python -m camoucat set "${CAMOUFOX_BUILD}" \
-    && python -c "from camoucat.multiversion import get_active_path; p=get_active_path(); assert p is not None and p.name.startswith('${CAMOUFOX_BUILD}-') and (p/'version.json').is_file(), 'Requested Camoucat build is not active'; print('Active Camoucat browser:', p)" \
+    && python -m camoucat set "${CAMOUCAT_BUILD}" \
+    && python -c "from camoucat.multiversion import get_active_path; p=get_active_path(); assert p is not None and p.name.startswith('${CAMOUCAT_BUILD}-') and (p/'version.json').is_file(), 'Requested Camoucat build is not active'; print('Active Camoucat browser:', p)" \
     && mkdir -p /root/.cache/camoucat \
     && cp -a /camoucat-cache/camoucat/. /root/.cache/camoucat/ \
-    && CAMOUFOX_DIR="$(find /root/.cache/camoucat/browsers/official -mindepth 1 -maxdepth 1 -type d -name "${CAMOUFOX_BUILD}*" 2>/dev/null | head -1)" \
-    && test -n "${CAMOUFOX_DIR}" \
-    && test -f "${CAMOUFOX_DIR}/version.json" \
-    && echo "Installed Camoucat browser at: ${CAMOUFOX_DIR}"
+    && CAMOUCAT_DIR="$(find /root/.cache/camoucat/browsers/official -mindepth 1 -maxdepth 1 -type d -name "${CAMOUCAT_BUILD}*" 2>/dev/null | head -1)" \
+    && test -n "${CAMOUCAT_DIR}" \
+    && test -f "${CAMOUCAT_DIR}/version.json" \
+    && echo "Installed Camoucat browser at: ${CAMOUCAT_DIR}"
 
 # Copy the custom runner that allows specifying different options.
-COPY ./dev/docker/camoufox_launcher.py /app/
+COPY ./dev/docker/camoucat_launcher.py /app/
 
 ENTRYPOINT ["/usr/bin/dumb-init", "--"]
-CMD ["python", "/app/camoufox_launcher.py"]
+CMD ["python", "/app/camoucat_launcher.py"]
