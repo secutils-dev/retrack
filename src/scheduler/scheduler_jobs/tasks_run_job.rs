@@ -350,7 +350,7 @@ mod tests {
 
         let mails = smtp_server.mails();
         assert_eq!(mails.len(), 100);
-        assert_debug_snapshot!(from_utf8(&mails[0].content)?, @r###""From: dev@retrack.dev\r\nReply-To: dev@retrack.dev\r\nSubject: subject\r\nDate: Sat, 01 Jan 2000 10:00:00 +0000\r\nTo: dev@retrack.dev\r\nContent-Transfer-Encoding: 7bit\r\n\r\nmessage 0""###);
+        assert_debug_snapshot!(from_utf8(&mails[0].content)?, @r###""From: dev@retrack.dev\r\nReply-To: dev@retrack.dev\r\nSubject: subject\r\nDate: Sat, 01 Jan 2000 10:00:00 +0000\r\nTo: dev@retrack.dev\r\nContent-Transfer-Encoding: 7bit\r\nMIME-Version: 1.0\r\n\r\nmessage 0""###);
 
         Ok(())
     }

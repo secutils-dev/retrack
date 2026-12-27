@@ -868,6 +868,7 @@ pub mod tests {
           "Deno.core.ops.op_get_non_index_property_names()",
           "Deno.core.ops.op_get_promise_details()",
           "Deno.core.ops.op_get_proxy_details()",
+          "Deno.core.ops.op_get_shared_array_buffer_constructor()",
           "Deno.core.ops.op_immediate_check()",
           "Deno.core.ops.op_import_sync()",
           "Deno.core.ops.op_import_sync_with_source()",
@@ -1072,6 +1073,7 @@ pub mod tests {
           "isNaN()",
           "makeSafe()",
           "setQueueMicrotask()",
+          "setSharedArrayBuffer()",
           "uncurryThis()"
         ]
         "###);

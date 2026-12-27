@@ -513,7 +513,7 @@ mod tests {
 
         assert_debug_snapshot!(mails, @r###"
         [
-            "From: dev@retrack.dev\r\nReply-To: dev@retrack.dev\r\nSubject: subj\r\nDate: Sat, 01 Jan 2000 09:58:20 +0000\r\nTo: some@retrack.dev\r\nContent-Transfer-Encoding: 7bit\r\n\r\nemail text",
+            "From: dev@retrack.dev\r\nReply-To: dev@retrack.dev\r\nSubject: subj\r\nDate: Sat, 01 Jan 2000 09:58:20 +0000\r\nTo: some@retrack.dev\r\nContent-Transfer-Encoding: 7bit\r\nMIME-Version: 1.0\r\n\r\nemail text",
             "From: dev@retrack.dev\r\nReply-To: dev@retrack.dev\r\nSubject: subj #2\r\nDate: Sat, 01 Jan 2000 10:00:00 +0000\r\nTo: another@retrack.dev\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative;\r\n boundary=\"BOUNDARY\"\r\n\r\n--BOUNDARY\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 7bit\r\n\r\nemail text #2\r\n--BOUNDARY\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: 7bit\r\n\r\nhtml #2\r\n--BOUNDARY--",
         ]
         "###);
