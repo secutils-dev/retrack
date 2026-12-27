@@ -1,8 +1,8 @@
-FROM rust:1.100-slim-trixie@sha256:6f14b2b4b278ec0d50aa1d69541c304ce0f95e0f6268487aa9924af1c2e9aebe AS builder
+FROM rust:1.100.1-slim-trixie@sha256:ad7ede69a91f2774ba938f9beeb7971568f056854f269b7be7b27cfb4d72062e AS builder
 WORKDIR /app
 
 ARG TARGETARCH
-ARG UPX_VERSION=5.3.0
+ARG UPX_VERSION=5.3.1
 
 # Install dependencies.
 RUN set -x && apt-get update && apt-get install -y make protobuf-compiler curl xz-utils
@@ -20,7 +20,7 @@ RUN --mount=type=cache,target=/app/target cargo build --release && \
     upx --best --lzma ./retrack
 
 # Check out https://gcr.io/distroless/cc-debian13:nonroot
-FROM gcr.io/distroless/cc-debian13:nonroot@sha256:cb87acc574abe719b6e5c547384defa2f7b1f24af9605d3f618cf852495d8be2
+FROM gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45e282d5c504872f2b0abcc2ef2a3a7eba44f8e175f872bdd
 EXPOSE 7676
 
 WORKDIR /app

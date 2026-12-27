@@ -1,5 +1,5 @@
 import os
-from camoufox.server import launch_server
+from camoucat.server import launch_server
 
 try:
     port = int(os.environ.get("CAMOUFOX_PORT", "7777"))
