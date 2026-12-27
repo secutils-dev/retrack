@@ -1892,6 +1892,9 @@ mod tests {
                     // header and we can use separate mocks for every attempt.
                     let job_meta = SchedulerJobMetadata::try_from(job.extra.unwrap().as_ref())?;
                     if job_meta.is_running && should_increase_counter {
+                        // The job reads the tracker after it marks itself as running. Let it read
+                        // the current tag first. The delayed response keeps the job running.
+                        tokio::time::sleep(Duration::from_secs(1)).await;
                         attempts_counter += 1;
                         let update_params = TrackerUpdateParams {
                             tags: Some(vec![format!("attempt-{attempts_counter}")]),
